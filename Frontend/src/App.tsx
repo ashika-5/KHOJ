@@ -11,7 +11,7 @@ import WebsiteLayout from "./Layout/Website/WebsiteLayout";
 
 // Authentication Pages
 import LoginPage from "./Features/Auth/Login/pages/LoginPage";
-import RegisterPage from "./Features/Auth/Register/pages/RegisterPage";
+import RegisterPage from "./Features/Auth/Register/pages";
 
 function App() {
   return (
