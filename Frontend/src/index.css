@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* Brand Colors */
+  --color-primary: #DC3545;
+  --color-primary-hover: #C92F3C;
+
+  /* Secondary / Accent */
+  --color-secondary: #FFF8F5;
+  --color-secondary-hover: #FCEBE6;
+
+  /* Background */
+  --color-background: #FAFAFA;
+  --color-surface: #FFFFFF;
+
+  /* Text */
+  --color-text-primary: #292524;
+  --color-text-secondary: #78716C;
+
+  /* Border */
+  --color-border: #E7E5E4;
+
+  /* Font */
+  --font-sans: "Poppins", sans-serif;
+}
+
+/* Root Layout */
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+}
+
+/* Hide Scrollbar */
+@layer utilities {
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Custom Scrollbar */
+.google-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #c7c7c7 transparent;
+}
+
+.google-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.google-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.google-scrollbar::-webkit-scrollbar-thumb {
+  background: #c7c7c7;
+  border-radius: 9999px;
+}
+
+.google-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
