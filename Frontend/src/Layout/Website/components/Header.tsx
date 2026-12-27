@@ -25,12 +25,12 @@ function Header() {
             <img
               src="/src/assets/logo.png"
               alt="Khoj - Best Deals, All in Nepal"
-              className="w-[125px] h-auto object-contain"
+              className="w-[180px] h-auto object-contain"
             />
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-7">
+          <nav className="hidden lg:flex items-center gap-7 lg:translate-x-[160px]">
 
             {navigation.map((item) => (
               <NavLink
