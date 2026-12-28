@@ -1,26 +1,29 @@
-
 import ContactHero from "../components/ContactHero";
-import ContactInformation from "../components/ContactInformation";
 import ContactForm from "../components/ContactForm";
-
-function ContactPage() {
+import ContactInfo from "../components/ContactInfo";
+import ContactFAQ from "../components/ContactFAQ";
+import ContactTrust from "../components/ContactTrust";
+import ContactCTA from "../components/ContactCTA";
+const ContactPage = () => {
   return (
-    <div className="bg-secondary">
+    <main>
       <ContactHero />
 
-      <section className="px-6 pb-24">
-        <div className="mx-auto grid max-w-6xl overflow-hidden rounded-xl border border-gray-200 bg-white md:grid-cols-5">
-          <div className="md:col-span-2">
-            <ContactInformation />
+       <section className="mx-auto w-full max-w-[1400px] px-6 pb-8 lg:px-10 mt-8">
+  <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+        <ContactForm />
+          <ContactInfo />
           </div>
 
-          <div className="md:col-span-3">
-            <ContactForm />
-          </div>
-        </div>
       </section>
-    </div>
+      
+      <ContactTrust  />
+
+      <ContactFAQ />
+
+     <ContactCTA />
+    </main>
   );
-}
+};
 
 export default ContactPage;

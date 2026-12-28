@@ -60,7 +60,7 @@ const BusinessSteps = () => {
       <div className="mx-auto w-full max-w-[1400px] px-6 py-8 lg:px-10 lg:py-2">
         {/* Section Heading */}
         <div className="mb-12 text-center">
-          <span className="mb-3 inline-block rounded-full bg-gray px-4 py-1 text-s font-semibold uppercase tracking-wide text-secondary">
+          <span className="mb-3 inline-block rounded-full bg-gray px-4 py-1 text-s font-semibold uppercase tracking-wide text-primary">
             For Businesses
           </span>
 

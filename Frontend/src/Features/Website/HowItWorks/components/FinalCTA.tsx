@@ -9,17 +9,17 @@ interface FinalCTAProps {
 const FinalCTA = ({ onBrowseOffers, onExploreCategories }: FinalCTAProps) => {
   return (
     <section className="mx-auto max-w-[1400px] px-6 pb-8 lg:px-10">
-      <div className="relative overflow-hidden rounded-lg bg-secondary/10 border border-secondary/10 px-6 py-10">
+      <div className="relative overflow-hidden rounded-lg bg-primary/10 border border-secondary/10 px-6 py-10">
         {/* Decorative circles */}
         <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-secondary/10" />
 
-        <div className="absolute -bottom-12 -left-8 h-28 w-28 rounded-full bg-secondary/10" />
+        <div className="absolute -bottom-12 -left-8 h-28 w-28 rounded-full bg-primary/10" />
 
         <div className="relative flex flex-col items-center justify-between gap-5 md:flex-row">
           {/* Icon + text */}
           <div className="flex items-center gap-4">
             <div className="hidden h-16 w-16 items-center justify-center rounded-lg bg-gray sm:flex">
-              <FaGift className="text-2xl text-secondary" />
+              <FaGift className="text-2xl text-primary" />
             </div>
 
             <div>
@@ -40,7 +40,7 @@ const FinalCTA = ({ onBrowseOffers, onExploreCategories }: FinalCTAProps) => {
             <button
               type="button"
               onClick={onBrowseOffers}
-              className="flex h-9 items-center gap-2 rounded-md bg-secondary px-5 text-[12px] font-semibold text-white transition hover:bg-[#1D4ED8]"
+              className="flex h-9 items-center gap-2 rounded-md bg-primary px-5 text-[12px] font-semibold text-white transition hover:bg-[#1D4ED8]"
             >
               Browse Offers
               <FaArrowRight className="text-[8px]" />

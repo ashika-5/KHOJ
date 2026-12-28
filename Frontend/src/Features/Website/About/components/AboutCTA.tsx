@@ -1,32 +1,54 @@
+import React from "react";
+import { ArrowRight, Tag } from "lucide-react";
 
-import { Link } from "react-router-dom";
-
-function AboutCTA() {
+const AboutCTA: React.FC = () => {
   return (
-    <section className="bg-white px-6 py-24 text-center">
-      <div className="mx-auto max-w-3xl">
-        <p className="text-sm font-semibold uppercase tracking-[0.25em] text-primary">
-          Be Part of KHOJ
-        </p>
+    <section className="border-t border-[#E2E8F0] bg-[#F8FAFC]">
+      
+      <div className="mx-auto w-full max-w-[1400px] px-6 py-8 lg:px-10">
 
-        <h2 className="mt-5 text-3xl font-bold leading-tight text-gray-900 md:text-5xl">
-          Discover more. Search less.
-        </h2>
+        <div className="flex flex-col gap-5 rounded-lg border border-[#CBD5E1] bg-primary/10 p-6 lg:flex-row lg:items-center lg:justify-between">
 
-        <p className="mx-auto mt-6 max-w-xl leading-8 text-gray-600">
-          Start exploring offers and discover a more convenient
-          way to find deals.
-        </p>
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-wider text-[#ED1C24]">
+              DISCOVER MORE
+            </p>
 
-        <Link
-          to="/"
-          className="mt-9 inline-block rounded-md bg-primary px-9 py-3.5 font-medium text-white transition hover:opacity-90"
-        >
-          Explore KHOJ
-        </Link>
+            <h2 className="mt-2 text-xl font-extrabold text-[#0F1F3D]">
+              Find your next great offer.
+            </h2>
+
+            <p className="mt-1 text-[10px] text-[#64748B]">
+              Explore local businesses, discover special deals, and get more
+              value from every purchase.
+            </p>
+          </div>
+
+          <div className="flex gap-2">
+
+            <a
+              href="/offers"
+              className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-[10px] font-bold text-white"
+            >
+              Explore Offers
+              <ArrowRight size={14} />
+            </a>
+
+            <a
+              href="/categories"
+              className="inline-flex items-center gap-2 rounded-lg border border-[#CBD5E1] px-4 py-2.5 text-[10px] font-bold text-[#0F1F3D]"
+            >
+              <Tag size={13} />
+              Categories
+            </a>
+
+          </div>
+
+        </div>
+
       </div>
     </section>
   );
-}
+};
 
 export default AboutCTA;
