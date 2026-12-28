@@ -24,11 +24,11 @@ function Footer() {
               <img
                 src="/src/assets/logo.png"
                 alt="Khoj Logo"
-                className="w-[125px] h-auto object-contain"
+                className="w-[150px] h-auto object-contain"
               />
             </Link>
 
-            <p className="text-xs text-[#64748B] leading-6 max-w-[230px]">
+            <p className="text-xs text-[#64748B] leading-6 max-w-[200px]">
               Your one-stop platform to discover the best offers,
               discounts and deals from local businesses across Nepal.
             </p>

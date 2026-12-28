@@ -1,34 +1,41 @@
-
+import AuthGoogle from "../components/AuthGoogle";
 import { Link } from "react-router-dom";
 import RegisterForm from "../components/RegisterForm";
 
-function RegisterPage() {
+const RegisterPage = () => {
   return (
-    <section className="flex min-h-[75vh] items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md rounded-xl border border-border bg-white p-8">
-        <div className="mb-7 text-center">
-          <h1 className="mb-2 text-3xl font-bold">
-            Create Your Account
-          </h1>
+    <div className="flex min-h-screen items-center justify-center bg-[#F8FAFC] px-4 py-6">
+      <div className="w-full max-w-lg rounded-2xl border border-gray-200 bg-white p-7">
+        {/* Header */}
+        <div className="mb-5">
+          <h2 className="text-3xl font-semibold text-gray-900">
+            Create Account
+          </h2>
 
-          <p className="text-sm text-text-secondary">
-            Join Khoj and start discovering amazing offers.
+          <p className="mt-1 text-sm text-gray-500">
+            Register to discover exclusive offers near you.
           </p>
         </div>
 
-        <RegisterForm />
+        {/* Form */}
+        <div className="space-y-4">
+          <RegisterForm />
 
-        <div className="mt-6 text-center">
-          <Link
-            to="/"
-            className="text-sm text-text-secondary hover:text-primary"
-          >
-            ← Back to Home
-          </Link>
+          <AuthGoogle />
+
+          <p className="pt-1 text-center text-sm text-gray-500">
+            Already have an account?{" "}
+            <Link
+              to="/login"
+              className="font-medium text-violet-600 transition hover:text-violet-700"
+            >
+              Login
+            </Link>
+          </p>
         </div>
       </div>
-    </section>
+    </div>
   );
-}
+};
 
 export default RegisterPage;

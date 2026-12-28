@@ -25,7 +25,7 @@ const offers = [
 
 function FeaturedOffers() {
   return (
-    <section className="bg-secondary py-20">
+    <section className="bg-white py-20">
       <div className="mx-auto max-w-7xl px-6">
 
         <div className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">

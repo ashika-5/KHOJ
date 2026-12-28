@@ -1,36 +1,57 @@
+import { z } from "zod";
 
-import type { RegisterFormData } from "../types/registerTypes";
+export const registerSchema = z
+  .object({
+    first_name: z
+      .string()
+      .trim()
+      .min(2, "First name must be at least 2 characters.")
+      .max(50, "First name cannot exceed 50 characters.")
+      .regex(
+        /^[A-Za-z]+(?: [A-Za-z]+)*$/,
+        "First name can only contain letters."
+      ),
 
-export type RegisterErrors = Partial<
-  Record<keyof RegisterFormData, string>
+    last_name: z
+      .string()
+      .trim()
+      .min(2, "Last name must be at least 2 characters.")
+      .max(50, "Last name cannot exceed 50 characters.")
+      .regex(
+        /^[A-Za-z]+(?: [A-Za-z]+)*$/,
+        "Last name can only contain letters."
+      ),
+
+    email: z
+      .string()
+      .trim()
+      .min(1, "Email is required.")
+      .email("Please enter a valid email address."),
+
+    password: z
+      .string()
+      .min(8, "Password must be at least 8 characters.")
+      .max(50, "Password cannot exceed 50 characters.")
+      .regex(/[A-Z]/, "Password must contain at least one uppercase letter.")
+      .regex(/[a-z]/, "Password must contain at least one lowercase letter.")
+      .regex(/[0-9]/, "Password must contain at least one number.")
+      .regex(
+        /[@$!%*?&^#()_\-+=<>./[\]{}|\\~`:;",']/,
+        "Password must contain at least one special character."
+      ),
+
+    confirm_password: z
+      .string()
+      .min(1, "Confirm password is required."),
+  })
+  .refine(
+    (data) => data.password === data.confirm_password,
+    {
+      path: ["confirm_password"],
+      message: "Passwords do not match.",
+    }
+  );
+
+export type RegisterSchema = z.infer<
+  typeof registerSchema
 >;
-
-export const validateRegister = (
-  values: RegisterFormData
-): RegisterErrors => {
-  const errors: RegisterErrors = {};
-
-  if (!values.full_name.trim()) {
-    errors.full_name = "Full name is required.";
-  }
-
-  if (!values.email.trim()) {
-    errors.email = "Email is required.";
-  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) {
-    errors.email = "Please enter a valid email.";
-  }
-
-  if (!values.password) {
-    errors.password = "Password is required.";
-  } else if (values.password.length < 8) {
-    errors.password = "Password must be at least 8 characters.";
-  }
-
-  if (!values.confirm_password) {
-    errors.confirm_password = "Please confirm your password.";
-  } else if (values.password !== values.confirm_password) {
-    errors.confirm_password = "Passwords do not match.";
-  }
-
-  return errors;
-};

@@ -15,7 +15,7 @@ function HeroSection() {
   };
 
   return (
-    <section className="bg-white">
+    <section className="bg-whitei">
       <div className="mx-auto max-w-7xl px-6 py-20 md:py-24">
 
         <div className="mx-auto max-w-4xl text-center">

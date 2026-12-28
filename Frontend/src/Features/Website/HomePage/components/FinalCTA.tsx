@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 
 function FinalCTA() {
   return (
-    <section className="border-t border-[#E2E8F0] bg-[#F8FAFC]">
+    <section className="border-t border-[#E2E8F0] bg-white">
 
       <div className="mx-auto w-full max-w-[1400px] px-6 py-8 lg:px-10">
 

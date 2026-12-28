@@ -1,16 +1,16 @@
+import axios from "axios";
+import type { RegisterPayload } from "../types/registerType";
 
-import type {
-  RegisterFormData,
-  RegisterResponse,
-} from "../types/registerTypes";
+const BASE_URL =
+  "https://offer-platform-backend.onrender.com/api/v1";
 
-export const registerUser = async (
-  data: RegisterFormData
-): Promise<RegisterResponse> => {
-  // Backend API integration will be added later.
-  // Do not send confirm_password unless the backend requires it.
+export const registerService = async (
+  data: RegisterPayload
+) => {
+  const response = await axios.post(
+    `${BASE_URL}/user/auth/register/`,
+    data
+  );
 
-  console.log("Registration data:", data);
-
-  throw new Error("Registration API is not connected yet.");
+  return response.data;
 };

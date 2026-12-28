@@ -1,12 +1,20 @@
 import { configureStore } from "@reduxjs/toolkit";
 
-import loginReducer from "../Features/Auth/Login/redux/authSlice";
+import authLogin from "../Features/Auth/Login/redux/authSlice";
+import authReducer from "../Features/Auth/Register/redux/authSlice";
 
-export const store = configureStore({
+export const Store = configureStore({
   reducer: {
-    login: loginReducer,
+   
+
+    login: authLogin,
+  
+    auth: authReducer,
+   
   },
 });
 
-export type RootState = ReturnType<typeof store.getState>;
-export type AppDispatch = typeof store.dispatch;
+export type RootState = ReturnType<typeof Store.getState>;
+export type AppDispatch = typeof Store.dispatch;
+
+export default Store;

@@ -1,43 +1,23 @@
+import { useDispatch, useSelector } from "react-redux";
+import type { AppDispatch } from "../../../../Store/store";
 
-import { useState } from "react";
-import type { RegisterFormData } from "../types/registerTypes";
-import { validateRegister } from "../validation/registerSchema";
-import { registerUser } from "../services/RegisterServices";
+import { registerUser } from "../redux/authThunk";
+import { selectAuth } from "../redux/authSelector";
+import type { RegisterPayload } from "../types/registerType";
 
-export function useRegister() {
-  const [loading, setLoading] = useState(false);
-  const [errors, setErrors] = useState<Record<string, string>>({});
-  const [serverError, setServerError] = useState("");
+export const userRegister = () => {
+  const dispatch = useDispatch<AppDispatch>();
 
-  const submitRegister = async (values: RegisterFormData) => {
-    const validationErrors = validateRegister(values);
+  const auth = useSelector(selectAuth);
 
-    setErrors(validationErrors);
-    setServerError("");
-
-    if (Object.keys(validationErrors).length > 0) {
-      return false;
-    }
-
-    setLoading(true);
-
-    try {
-      await registerUser(values);
-      return true;
-    } catch (error) {
-      setServerError(
-        error instanceof Error ? error.message : "Registration failed."
-      );
-      return false;
-    } finally {
-      setLoading(false);
-    }
+  const handleRegister = async (data: RegisterPayload) => {
+    return await dispatch(registerUser(data));
   };
 
   return {
-    loading,
-    errors,
-    serverError,
-    submitRegister,
+    handleRegister,
+    loading: auth.loading,
+    user: auth.user,
+    error: auth.error,
   };
-}
+};
