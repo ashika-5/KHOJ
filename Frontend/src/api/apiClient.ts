@@ -21,13 +21,13 @@ interface RefreshResponse {
   refresh?: string;
 }
 
-const API_URL =
-  import.meta.env.VITE_API_URL ||
-  "https://offer-platform-backend.onrender.com/api/v1";
+// const API_URL =
+//   import.meta.env.VITE_API_URL ||
+//   "https://offer-platform-backend.onrender.com/api/v1";
 
-const apiClient = axios.create({
-  baseURL: API_URL,
-});
+// const apiClient = axios.create({
+//   baseURL: API_URL,
+// });
 
 const refreshClient = axios.create({
   baseURL: API_URL,
